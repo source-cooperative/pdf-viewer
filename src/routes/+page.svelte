@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { page } from "$app/state";
+  import PdfViewer from "$lib/PdfViewer.svelte";
 
   const MAX_CONTENT_LENGTH_MB = 200;
 
@@ -39,7 +40,7 @@
 </script>
 
 {#if urlParam}
-  <!-- Display PDF here -->
+  <PdfViewer pdfUrl={urlParam} />
 {:else}
   <div class="h-screen w-screen flex flex-col items-center justify-center">
     <div class="max-w-200 p-8">

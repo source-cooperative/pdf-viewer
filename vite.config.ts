@@ -2,9 +2,37 @@ import { defineConfig } from "vitest/config";
 import { playwright } from "@vitest/browser-playwright";
 import tailwindcss from "@tailwindcss/vite";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig({
-  plugins: [tailwindcss(), sveltekit()],
+  plugins: [
+    tailwindcss(),
+    sveltekit(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: "node_modules/pdfjs-dist/wasm",
+          dest: "pdfjs",
+          rename: { stripBase: 2 },
+        },
+        {
+          src: "node_modules/pdfjs-dist/cmaps",
+          dest: "pdfjs",
+          rename: { stripBase: 2 },
+        },
+        {
+          src: "node_modules/pdfjs-dist/standard_fonts",
+          dest: "pdfjs",
+          rename: { stripBase: 2 },
+        },
+        {
+          src: "node_modules/pdfjs-dist/iccs",
+          dest: "pdfjs",
+          rename: { stripBase: 2 },
+        },
+      ],
+    }),
+  ],
   test: {
     expect: { requireAssertions: true },
     projects: [
