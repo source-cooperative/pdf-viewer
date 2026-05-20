@@ -3,7 +3,7 @@
   import { page } from "$app/state";
   import PdfViewer from "$lib/PdfViewer.svelte";
 
-  const MAX_CONTENT_LENGTH_MB = 200;
+  const MAX_CONTENT_LENGTH_MB = 500;
 
   let searchParams: URLSearchParams = page.url.searchParams;
   let urlParam: string | null = searchParams.get("url");

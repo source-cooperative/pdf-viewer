@@ -43,6 +43,7 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.2.8",
+    "lucide-svelte": "^1.0.1",
     "pdfjs-dist": "^5.7.284"
   }
 }
