@@ -1,3 +1,4 @@
+import "./app.css";
 import { locators } from "vitest/browser";
 
 locators.extend({
