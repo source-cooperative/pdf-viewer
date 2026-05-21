@@ -11,6 +11,7 @@
   import workerSrc from "pdfjs-dist/legacy/build/pdf.worker.mjs?url";
   import "pdfjs-dist/legacy/web/pdf_viewer.css";
 
+  import { base } from "$app/paths";
   import Button from "./Button.svelte";
 
   GlobalWorkerOptions.workerSrc = workerSrc;
@@ -44,10 +45,10 @@
 
     const loadingTask = getDocument({
       url: pdfUrl,
-      wasmUrl: "/pdfjs/wasm/",
-      cMapUrl: "/pdfjs/cmaps/",
-      standardFontDataUrl: "/pdfjs/standard_fonts/",
-      iccUrl: "/pdfjs/iccs/"
+      wasmUrl: `${base}/pdfjs/wasm/`,
+      cMapUrl: `${base}/pdfjs/cmaps/`,
+      standardFontDataUrl: `${base}/pdfjs/standard_fonts/`,
+      iccUrl: `${base}/pdfjs/iccs/`
     });
     loadingTask.promise.then((pdfDocument: PDFDocumentProxy) => {
       pdfViewer.setDocument(pdfDocument);
